@@ -74,6 +74,14 @@ app.delete('/api/productos/:id', (req, res) => {
         res.json({ mensaje: 'Producto eliminado del inventario' });
     });
 });
+// GET: Ver todas las personas/empleados
+app.get('/api/personas', (req, res) => {
+    const sql = 'SELECT * FROM personas';
+    db.query(sql, (err, results) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(results);
+    });
+});
 
 // ==========================================
 // 2. RUTA ESPECIAL: REGISTRAR VENTA Y DESCONTAR STOCK (POS)
